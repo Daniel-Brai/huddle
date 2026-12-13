@@ -1,6 +1,12 @@
-# Huddle
+<p align="center">
+  <img src="assets/huddle.png" alt="" width="96">
+</p>
 
-![GNOME 45 to 51](https://img.shields.io/badge/GNOME-45--51-4A86CF?style=for-the-badge&logo=gnome&logoColor=white)
+<h1 align="center">Huddle</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/GNOME-45--51-4A86CF?style=for-the-badge&logo=gnome&logoColor=white" alt="GNOME 45 to 51">
+</p>
 
 Huddle groups windows in GNOME Shell so a few of them act like one.
 Stack them under tabs, split them side by side or keep them loosely together so they move as one.
