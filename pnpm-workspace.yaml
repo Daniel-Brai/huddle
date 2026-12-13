@@ -1,0 +1,3 @@
+allowBuilds:
+    # only sass --watch needs it, and the build never watches
+    '@parcel/watcher': false
