@@ -28,6 +28,10 @@
       <default>true</default>
       <summary>Show the Huddle menu in the top bar</summary>
     </key>
+    <key name="show-in-dock" type="b">
+      <default>false</default>
+      <summary>Show groups in the dock next to Show Apps</summary>
+    </key>
     <key name="pick-timeout" type="i">
       <range min="3" max="30"/>
       <default>10</default>

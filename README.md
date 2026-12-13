@@ -56,12 +56,15 @@ Wait on the tile and GNOME's usual previews open so you can still jump to any wi
 ## Making a group
 
 Focus a window and press a shortcut from the table below.
-Huddle waits for the next window.
-Click it or Alt+Tab to it and it joins the group.
+A ring pulses around that window and a chooser opens at the top of the screen with your other windows.
+Click one and it joins the group straight away.
+Clicking the window itself or Alt+Tab to it works too.
 Press the same shortcut again to cancel.
 
 The menu in the top bar lists every group with its windows.
 It can also turn a group into another kind or break it up.
+Turn on Groups in the dock in the settings and each group also gets a tile next to Show Apps, in GNOME's dash and in Dash to Dock.
+Click the tile to bring the group back.
 
 ![The Huddle menu in the top bar](screenshots/06-top-bar-menu-group-open.png)
 
@@ -109,7 +112,7 @@ Backspace turns a shortcut off.
 ## Settings
 
 Open them from the top bar menu or with `gnome-extensions prefs huddle@danielbrai.dev`.
-You can set the tab height, the gap in a split, which way new splits go, the outline on the focused group, the top bar menu and how long Huddle waits for you to pick a window.
+You can set the tab height, the gap in a split, which way new splits go, the outline on the focused group, the top bar menu, groups in the dock and how long Huddle waits for you to pick a window.
 
 ![Huddle's settings window](screenshots/09-settings-general.png)
 

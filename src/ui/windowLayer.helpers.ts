@@ -31,6 +31,14 @@ export function placeBelow(actor: Clutter.Actor, window: Meta.Window): void {
     }
 }
 
+export function placeAbove(actor: Clutter.Actor, window: Meta.Window): void {
+    const windowActor = Windows.actor(window);
+
+    if (windowActor?.get_parent() === global.window_group) {
+        global.window_group.set_child_above_sibling(actor, windowActor);
+    }
+}
+
 export function lowest(windows: readonly Meta.Window[]): Meta.Window | null {
     const order = global.window_group.get_children();
     const depthOf = (window: Meta.Window): number => {

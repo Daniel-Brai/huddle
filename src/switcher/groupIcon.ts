@@ -2,11 +2,10 @@ import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
 import type Shell from 'gi://Shell';
-import St from 'gi://St';
 
 import type { GroupKind } from '../groups/group.types.js';
+import { groupBadge } from '../ui/groupBadge.js';
 import { AppIcon } from './appIcon.js';
-import { badgeSlots } from './switcher.helpers.js';
 import type { GroupIconOptions } from './switcher.types.js';
 
 export const GroupIcon = GObject.registerClass(
@@ -26,18 +25,7 @@ export const GroupIcon = GObject.registerClass(
         }
 
         override set_size(size: number): void {
-            const badge = new St.Widget({ width: size, height: size });
-            const slots = badgeSlots(this.#kind, this.#apps.length, size);
-
-            // the most recent app is added last so it sits on top
-            for (const [index, slot] of [...slots.entries()].reverse()) {
-                const texture = this.#apps[index]?.create_icon_texture(slot.size);
-
-                if (texture) {
-                    texture.set_position(slot.x, slot.y);
-                    badge.add_child(texture);
-                }
-            }
+            const badge = groupBadge(this.#kind, this.#apps, size);
 
             this.label.width = size;
             this.label.x_align = Clutter.ActorAlign.CENTER;

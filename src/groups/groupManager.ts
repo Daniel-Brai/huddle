@@ -48,6 +48,10 @@ export class GroupManager implements GroupHost {
 
     #nextId = 1;
 
+    #listeners = new Set<() => void>();
+
+    #changeQueued: number | null = null;
+
     #signals = new SignalBag();
 
     constructor(settings: Gio.Settings, scheduler: Scheduler) {
@@ -111,6 +115,16 @@ export class GroupManager implements GroupHost {
 
         this.#grab = null;
         this.#focusedGroup = null;
+        this.scheduler.cancel(this.#changeQueued);
+        this.#changeQueued = null;
+    }
+
+    onChanged(listener: () => void): () => void {
+        this.#listeners.add(listener);
+
+        return () => {
+            this.#listeners.delete(listener);
+        };
     }
 
     groupOf(window: Meta.Window | null): WindowGroup | null {
@@ -186,6 +200,7 @@ export class GroupManager implements GroupHost {
         const trimmed = name.trim();
 
         group.name = trimmed === '' ? null : trimmed;
+        this.#changed();
     }
 
     cycleKind(group: WindowGroup): void {
@@ -284,6 +299,7 @@ export class GroupManager implements GroupHost {
         this.#lastFrames.set(window, Windows.frameOf(window));
         this.#watch(window);
         group.add(window);
+        this.#changed();
 
         if (window === Windows.focused()) {
             this.#onFocusChanged();
@@ -304,6 +320,23 @@ export class GroupManager implements GroupHost {
         if (this.#grab?.window === window) {
             this.#grab = null;
         }
+
+        this.#changed();
+    }
+
+    // Making or converting a group attaches several windows in a row, listeners hear about it once
+    #changed(): void {
+        if (this.#changeQueued !== null) {
+            return;
+        }
+
+        this.#changeQueued = this.scheduler.idle(() => {
+            this.#changeQueued = null;
+
+            for (const listener of this.#listeners) {
+                listener();
+            }
+        });
     }
 
     #watch(window: Meta.Window): void {

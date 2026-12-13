@@ -1,3 +1,5 @@
+import Clutter from 'gi://Clutter';
+
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { fill } from '../common/i18n.helpers.js';
@@ -35,4 +37,9 @@ export function appNames(group: WindowGroup): string {
 
 export function groupLabel(group: WindowGroup): string {
     return group.name ?? appNames(group);
+}
+
+// St.BoxLayout only learned an orientation in GNOME 48, a Clutter layout stacks children on every version
+export function column(spacing: number): Clutter.BoxLayout {
+    return new Clutter.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, spacing });
 }

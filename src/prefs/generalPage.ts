@@ -47,6 +47,7 @@ export class GeneralPage {
             switchRow(this.#settings, 'highlight-focused-group', _('Outline the focused group')),
         );
         group.add(switchRow(this.#settings, 'show-indicator', _('Menu in the top bar')));
+        group.add(switchRow(this.#settings, 'show-in-dock', _('Groups in the dock')));
         group.add(spinRow(this.#settings, 'pick-timeout', _('Seconds to pick a window')));
 
         return group;
