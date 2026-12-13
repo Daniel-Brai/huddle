@@ -4,6 +4,7 @@ import { Scheduler } from './common/scheduler.js';
 import { SignalBag } from './common/signalBag.js';
 import * as Windows from './common/windows.helpers.js';
 import type { WindowGroup } from './groups/group.js';
+import { DockGroups } from './dock/dockGroups.js';
 import { GroupManager } from './groups/groupManager.js';
 import { Keybindings } from './keybindings/keybindings.js';
 import { Picker } from './picker/picker.js';
@@ -31,6 +32,8 @@ export class HuddleSession {
 
     #altTab: AltTabGroups;
 
+    #dock: DockGroups;
+
     #indicator: Indicator | null = null;
 
     #renameDialog: RenameDialog | null = null;
@@ -42,11 +45,13 @@ export class HuddleSession {
         this.#keybindings = new Keybindings(options.settings);
         this.#accent = new AccentStyles(`${options.path}/accent.css`);
         this.#altTab = new AltTabGroups(this.#manager);
+        this.#dock = new DockGroups(this.#manager, options.settings);
 
         this.#manager.enable();
         this.#picker.enable();
         this.#accent.enable();
         this.#altTab.enable();
+        this.#dock.enable();
         this.#bindShortcuts();
         this.#syncIndicator();
 
@@ -63,6 +68,7 @@ export class HuddleSession {
         this.#renameDialog?.close();
         this.#renameDialog = null;
         this.#altTab.disable();
+        this.#dock.disable();
         this.#keybindings.clear();
         this.#indicator?.destroy();
         this.#indicator = null;

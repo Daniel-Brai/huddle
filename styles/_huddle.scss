@@ -8,6 +8,8 @@ $hint: rgba(36, 36, 40, 0.95) !default;
 $hint-text: #ffffff !default;
 $hint-dim: rgba(255, 255, 255, 0.6) !default;
 $hint-shadow: rgba(0, 0, 0, 0.35) !default;
+$dock-tile: rgba(255, 255, 255, 0.1) !default;
+$dock-separator: rgba(255, 255, 255, 0.2) !default;
 
 // GNOME 45 and 46 have no accent color in CSS, accent.css replaces this on 47 and later
 $fallback-accent: #3584e4;
@@ -75,13 +77,48 @@ $fallback-accent: #3584e4;
   border: 2px solid $fallback-accent;
 }
 
-.huddle-hint {
+// Window corners are 12px, so 12px keeps the mark on the frame edge
+.huddle-pick-mark {
+  border-radius: 12px;
+  border: 3px solid $fallback-accent;
+}
+
+.huddle-chooser {
   background-color: $hint;
   color: $hint-text;
-  border-radius: 99px;
-  padding: 10px 22px 10px 10px;
-  spacing: 12px;
+  border-radius: 24px;
+  padding: 12px;
   box-shadow: 0 8px 24px $hint-shadow;
+}
+
+.huddle-chooser-header {
+  padding-right: 12px;
+  spacing: 12px;
+}
+
+.huddle-chooser-card {
+  border-radius: 14px;
+  padding: 6px;
+  border: 2px solid transparent;
+  transition-duration: 120ms;
+
+  &:hover {
+    background-color: $hover;
+    border-color: $fallback-accent;
+  }
+}
+
+.huddle-chooser-thumbnail {
+  border-radius: 8px;
+  background-color: $backdrop;
+}
+
+.huddle-chooser-caption {
+  spacing: 6px;
+}
+
+.huddle-chooser-title {
+  font-size: 9pt;
 }
 
 .huddle-hint-icon {
@@ -99,6 +136,21 @@ $fallback-accent: #3584e4;
 .huddle-hint-subtitle {
   font-size: 9pt;
   color: $hint-dim;
+}
+
+.huddle-chooser-more {
+  font-size: 9pt;
+  color: $hint-dim;
+}
+
+.huddle-dock-tile {
+  border-radius: 14px;
+  background-color: $dock-tile;
+}
+
+.huddle-dock-separator {
+  margin: 6px;
+  background-color: $dock-separator;
 }
 
 .huddle-menu-hint {

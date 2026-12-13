@@ -4,11 +4,16 @@
 }
 
 .huddle-split.huddle-split,
-.huddle-outline.huddle-outline {
+.huddle-outline.huddle-outline,
+.huddle-pick-mark.huddle-pick-mark {
   border-color: -st-accent-color;
 }
 
-.huddle-hint .huddle-hint-icon.huddle-hint-icon {
+.huddle-chooser-card.huddle-chooser-card:hover {
+  border-color: -st-accent-color;
+}
+
+.huddle-chooser .huddle-hint-icon.huddle-hint-icon {
   background-color: -st-accent-color;
   color: -st-accent-fg-color;
 }
