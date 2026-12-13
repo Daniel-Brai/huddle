@@ -1,0 +1,111 @@
+$strip: #2e2e32 !default;
+$text: rgba(255, 255, 255, 0.6) !default;
+$text-strong: #ffffff !default;
+$hover: rgba(255, 255, 255, 0.07) !default;
+$active: rgba(255, 255, 255, 0.12) !default;
+$backdrop: rgba(255, 255, 255, 0.05) !default;
+$hint: rgba(36, 36, 40, 0.95) !default;
+$hint-text: #ffffff !default;
+$hint-dim: rgba(255, 255, 255, 0.6) !default;
+$hint-shadow: rgba(0, 0, 0, 0.35) !default;
+
+// GNOME 45 and 46 have no accent color in CSS, accent.css replaces this on 47 and later
+$fallback-accent: #3584e4;
+
+.huddle-stack {
+  background-color: $strip;
+  border-radius: 12px;
+}
+
+.huddle-tabs {
+  padding: 5px 6px;
+  spacing: 4px;
+}
+
+.huddle-tab {
+  border-radius: 8px;
+  padding: 0 10px;
+  color: $text;
+  transition-duration: 120ms;
+
+  &:hover {
+    background-color: $hover;
+    color: $text-strong;
+  }
+}
+
+.huddle-tab-active,
+.huddle-tab-active:hover {
+  background-color: $active;
+  color: $text-strong;
+}
+
+.huddle-tab-content {
+  spacing: 8px;
+}
+
+.huddle-tab-label {
+  font-size: 10pt;
+  font-weight: 500;
+}
+
+.huddle-tab-active .huddle-tab-label {
+  font-weight: 700;
+}
+
+.huddle-tab-indicator {
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  margin-bottom: 2px;
+}
+
+.huddle-stack-focused .huddle-tab-active .huddle-tab-indicator {
+  background-color: $fallback-accent;
+}
+
+.huddle-split {
+  border-radius: 16px;
+  border: 2px solid $fallback-accent;
+  background-color: $backdrop;
+}
+
+.huddle-outline {
+  border-radius: 16px;
+  border: 2px solid $fallback-accent;
+}
+
+.huddle-hint {
+  background-color: $hint;
+  color: $hint-text;
+  border-radius: 99px;
+  padding: 10px 22px 10px 10px;
+  spacing: 12px;
+  box-shadow: 0 8px 24px $hint-shadow;
+}
+
+.huddle-hint-icon {
+  icon-size: 16px;
+  padding: 9px;
+  border-radius: 99px;
+  background-color: $fallback-accent;
+  color: #ffffff;
+}
+
+.huddle-hint-title {
+  font-weight: 700;
+}
+
+.huddle-hint-subtitle {
+  font-size: 9pt;
+  color: $hint-dim;
+}
+
+.huddle-menu-hint {
+  font-size: 9pt;
+  color: $text;
+}
+
+.huddle-rename-entry {
+  min-width: 320px;
+}

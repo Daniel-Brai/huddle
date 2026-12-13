@@ -1,0 +1,81 @@
+name: Bug report
+description: A group looks wrong, moves wrong or a shortcut doesn't work.
+labels: ['bug']
+body:
+  - type: checkboxes
+    attributes:
+      label: Before you report
+      options:
+        - label: I searched open and closed issues and nobody has reported this yet.
+          required: true
+  - type: textarea
+    id: what-happens
+    attributes:
+      label: What happens
+      description: What you see and what you expected instead. A screenshot or a short recording helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      placeholder: |
+        1. Stack Files and Terminal with Super+Alt+T
+        2. Press Super+Left on Files
+        3. The tab strip stays where it was
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of group
+      options:
+        - Stack
+        - Split
+        - Loose group
+        - More than one
+        - Not about a group
+    validations:
+      required: true
+  - type: input
+    id: apps
+    attributes:
+      label: Apps in the group
+      description: Some apps have a minimum size or draw their own title bar so the app often matters.
+      placeholder: Firefox, Files, VS Code
+  - type: input
+    id: huddle-version
+    attributes:
+      label: Huddle version
+      description: The version from extensions.gnome.org or the commit you built from with `git log -1 --oneline`.
+    validations:
+      required: true
+  - type: input
+    id: gnome-version
+    attributes:
+      label: GNOME Shell version
+      description: Shown by `gnome-shell --version`.
+    validations:
+      required: true
+  - type: input
+    id: distribution
+    attributes:
+      label: Distribution
+      placeholder: Fedora 45, Ubuntu 26.04, Arch
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: Session
+      options:
+        - Wayland
+        - X11
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Shell log
+      description: Run `journalctl -f -o cat /usr/bin/gnome-shell`, make the bug happen and paste anything that mentions Huddle or a JS ERROR.
+      render: shell

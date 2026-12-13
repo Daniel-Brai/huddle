@@ -1,0 +1,21 @@
+{
+  "version": 1.1,
+  "properties": [
+    {
+      "name": "spacing",
+      "description": "St: space between the children of an St.BoxLayout"
+    },
+    {
+      "name": "icon-size",
+      "description": "St: size of an St.Icon"
+    },
+    {
+      "name": "-st-icon-style",
+      "description": "St: requested, symbolic or regular icon style"
+    },
+    {
+      "name": "-st-background-image-shadow",
+      "description": "St: shadow drawn under a background image"
+    }
+  ]
+}

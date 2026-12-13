@@ -1,0 +1,10 @@
+{
+  "uuid": "huddle@danielbrai.dev",
+  "name": "Huddle",
+  "description": "Group windows into one unit. Stack them behind tabs, split them side by side, or keep them loose but moving, focusing and switching workspace together.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "url": "https://github.com/Daniel-Brai/huddle",
+  "settings-schema": "org.gnome.shell.extensions.huddle",
+  "gettext-domain": "huddle",
+  "version-name": "1.0"
+}

@@ -1,0 +1,27 @@
+name: Feature request
+description: Something you want groups to do.
+labels: ['enhancement']
+body:
+  - type: checkboxes
+    attributes:
+      label: Before you ask
+      options:
+        - label: I searched open and closed issues and nobody has asked for this yet.
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want to do
+      description: Describe the situation you're in, not only the feature. "I keep a browser and a terminal side by side and want to swap them" tells us more than "add swap".
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today
+      description: The workaround you use now, if there is one.
+  - type: textarea
+    id: keyboard
+    attributes:
+      label: Keyboard
+      description: Huddle tries to do everything from the keyboard. Say which keys feel right to you when this needs a shortcut.

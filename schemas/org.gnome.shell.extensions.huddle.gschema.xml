@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="huddle">
+  <enum id="org.gnome.shell.extensions.huddle.SplitDirection">
+    <value nick="side-by-side" value="0"/>
+    <value nick="top-to-bottom" value="1"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.huddle" path="/org/gnome/shell/extensions/huddle/">
+    <key name="tab-bar-height" type="i">
+      <range min="24" max="56"/>
+      <default>36</default>
+      <summary>Height of the tab bar above a stack</summary>
+    </key>
+    <key name="split-gap" type="i">
+      <range min="0" max="48"/>
+      <default>8</default>
+      <summary>Space between windows in a split</summary>
+    </key>
+    <key name="split-direction" enum="org.gnome.shell.extensions.huddle.SplitDirection">
+      <default>'side-by-side'</default>
+      <summary>Direction of a new split</summary>
+    </key>
+    <key name="highlight-focused-group" type="b">
+      <default>true</default>
+      <summary>Outline the group that holds the focused window</summary>
+    </key>
+    <key name="show-indicator" type="b">
+      <default>true</default>
+      <summary>Show the Huddle menu in the top bar</summary>
+    </key>
+    <key name="pick-timeout" type="i">
+      <range min="3" max="30"/>
+      <default>10</default>
+      <summary>Seconds to wait for you to pick a window</summary>
+    </key>
+
+    <key name="stack-with-next" type="as">
+      <default><![CDATA[['<Super><Alt>t']]]></default>
+      <summary>Stack the focused window with the next one you pick</summary>
+    </key>
+    <key name="split-with-next" type="as">
+      <default><![CDATA[['<Super><Alt>b']]]></default>
+      <summary>Split the focused window with the next one you pick</summary>
+    </key>
+    <key name="group-with-next" type="as">
+      <default><![CDATA[['<Super><Alt>g']]]></default>
+      <summary>Loosely group the focused window with the next one you pick</summary>
+    </key>
+    <key name="leave-group" type="as">
+      <default><![CDATA[['<Super><Alt>u']]]></default>
+      <summary>Take the focused window out of its group</summary>
+    </key>
+    <key name="move-window-back" type="as">
+      <default><![CDATA[['<Shift><Super><Alt>bracketleft']]]></default>
+      <summary>Move the focused window back in its group</summary>
+    </key>
+    <key name="move-window-forward" type="as">
+      <default><![CDATA[['<Shift><Super><Alt>bracketright']]]></default>
+      <summary>Move the focused window forward in its group</summary>
+    </key>
+    <key name="shrink-window" type="as">
+      <default><![CDATA[['<Super><Alt>comma']]]></default>
+      <summary>Give the focused window less room in its split</summary>
+    </key>
+    <key name="grow-window" type="as">
+      <default><![CDATA[['<Super><Alt>period']]]></default>
+      <summary>Give the focused window more room in its split</summary>
+    </key>
+    <key name="rename-group" type="as">
+      <default><![CDATA[['<Super><Alt>n']]]></default>
+      <summary>Name the focused window's group</summary>
+    </key>
+    <key name="open-menu" type="as">
+      <default><![CDATA[['<Super><Alt>m']]]></default>
+      <summary>Open the Huddle menu</summary>
+    </key>
+    <key name="dissolve-group" type="as">
+      <default><![CDATA[['<Super><Alt>d']]]></default>
+      <summary>Break up the focused window's group</summary>
+    </key>
+    <key name="next-tab" type="as">
+      <default><![CDATA[['<Super><Alt>bracketright']]]></default>
+      <summary>Show the next window of a stack</summary>
+    </key>
+    <key name="previous-tab" type="as">
+      <default><![CDATA[['<Super><Alt>bracketleft']]]></default>
+      <summary>Show the previous window of a stack</summary>
+    </key>
+    <key name="flip-split" type="as">
+      <default><![CDATA[['<Super><Alt>o']]]></default>
+      <summary>Flip a split between side by side and top to bottom</summary>
+    </key>
+    <key name="cycle-group-kind" type="as">
+      <default><![CDATA[['<Super><Alt>k']]]></default>
+      <summary>Turn the focused group into a stack, split or loose group</summary>
+    </key>
+  </schema>
+</schemalist>

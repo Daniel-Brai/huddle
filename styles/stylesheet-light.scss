@@ -1,0 +1,12 @@
+@use 'huddle' with (
+  $strip: #ebebed,
+  $text: rgba(0, 0, 0, 0.6),
+  $text-strong: rgba(0, 0, 0, 0.87),
+  $hover: rgba(0, 0, 0, 0.05),
+  $active: rgba(0, 0, 0, 0.09),
+  $backdrop: rgba(0, 0, 0, 0.04),
+  $hint: rgba(250, 250, 251, 0.97),
+  $hint-text: rgba(0, 0, 0, 0.87),
+  $hint-dim: rgba(0, 0, 0, 0.55),
+  $hint-shadow: rgba(0, 0, 0, 0.18)
+);

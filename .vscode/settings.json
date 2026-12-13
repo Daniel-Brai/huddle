@@ -1,0 +1,4 @@
+{
+  "css.customData": [".vscode/st.css-data.json"],
+  "scss.lint.unknownProperties": "warning"
+}

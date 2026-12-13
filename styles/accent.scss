@@ -1,0 +1,14 @@
+// Repeated classes outrank the fallback blue whichever stylesheet the shell loads last
+.huddle-stack.huddle-stack-focused .huddle-tab-active .huddle-tab-indicator.huddle-tab-indicator {
+  background-color: -st-accent-color;
+}
+
+.huddle-split.huddle-split,
+.huddle-outline.huddle-outline {
+  border-color: -st-accent-color;
+}
+
+.huddle-hint .huddle-hint-icon.huddle-hint-icon {
+  background-color: -st-accent-color;
+  color: -st-accent-fg-color;
+}
