@@ -124,6 +124,8 @@ export class GroupShelf {
             layout_manager: new Clutter.BinLayout(),
             width: size,
             height: size,
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.CENTER,
         });
 
         tile.add_child(badge);
@@ -135,7 +137,8 @@ export class GroupShelf {
         const item = new DashModule.DashItemContainer();
         const windows = mostRecentFirst(group);
         const button = new St.Button({
-            style_class: 'overview-tile',
+            // app-well-app until GNOME 46, overview-tile after
+            style_class: 'overview-tile app-well-app',
             reactive: true,
             can_focus: true,
             track_hover: true,
