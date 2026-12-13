@@ -24,7 +24,7 @@ if [[ "${HUDDLE_PREVIEW_X11:-}" == 1 ]]; then
     X11_FLAG=()
 fi
 
-preview_env() {
+display_env() {
     export XDG_CONFIG_HOME="$STATE/config"
     export XDG_DATA_HOME="$STATE/data"
     export XDG_CACHE_HOME="$STATE/cache"
@@ -33,9 +33,13 @@ preview_env() {
     export GDK_BACKEND=wayland
     export ADW_DEBUG_COLOR_SCHEME
     ADW_DEBUG_COLOR_SCHEME="$(cat "$STATE/scheme")"
+    unset DISPLAY
+}
+
+preview_env() {
+    display_env
     export DBUS_SESSION_BUS_ADDRESS
     DBUS_SESSION_BUS_ADDRESS="$(cat "$STATE/bus")"
-    unset DISPLAY
 }
 
 # GNOME ships Adwaita as jpg, webp or jxl depending on the release
@@ -100,6 +104,8 @@ start() {
     write_bus_config
     echo "$scheme" >"$STATE/scheme"
 
+    # Services the bus starts, like the settings window, only see the bus's own environment
+    display_env
     dbus-daemon --config-file="$STATE/bus.conf" --print-address=3 --print-pid=4 --fork \
         3>"$STATE/bus" 4>"$STATE/bus.pid"
     preview_env
